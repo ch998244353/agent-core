@@ -1,0 +1,44 @@
+# Third-party reference code & local planning notes (never committed)
+reference/
+升级计划/
+本轮升级/
+记忆升级/
+AGENTS.md
+启动Web工作台.bat
+
+# Runtime state & databases
+.agent_state/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Python & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Eval runtime artifacts & machine-local configs
+evals/logs_runner/
+evals/inspect_eval/logs/
+evals/promptfoo_app/node_modules/
+evals/promptfoo_app/.promptfoo/
+evals/promptfoo_app/results/
+evals/promptfoo_app/promptfooconfig_*.yaml
+evals/reports/eval_summary_report.html
+evals/reports/*_summary.json
+
+# IDE, index & local secrets
+.codegraph/
+.env
+.env.local
+.vscode/
+.idea/

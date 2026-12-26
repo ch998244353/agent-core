@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Web 工作台</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body data-boot="full">
+  <div id="workbench" class="workbench">
+    <!-- 左栏：可折叠多会话列表 -->
+    <aside id="sidebar" class="sidebar" aria-label="会话列表">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">Agent 工作台</span>
+        </div>
+        <button id="new-session-btn" class="btn btn-primary btn-sm" type="button" title="新建会话">
+          + 新会话
+        </button>
+      </div>
+      <div id="session-list" class="session-list" role="list"></div>
+      <div class="sidebar-footer">
+        <span class="muted-note">M01–M05 本地异步引擎</span>
+      </div>
+    </aside>
+
+    <!-- 中栏：顶部状态条 + 居中对话流 + 底部不锁死输入区 -->
+    <main id="main-pane" class="main-pane">
+      <header id="topbar" class="topbar">
+        <div class="topbar-left">
+          <button id="toggle-sidebar-btn" class="icon-btn" type="button" title="展开/收起会话栏" aria-label="展开或收起会话栏">
+            ☰
+          </button>
+          <span id="current-session-title" class="session-title">未选择会话</span>
+          <span id="status-badge" class="status-badge status-idle">空闲</span>
+        </div>
+
+        <div class="topbar-right">
+          <span id="sse-indicator" class="sse-indicator sse-off" title="SSE 连接状态">
+            <i class="sse-dot"></i>
+            <span class="sse-label">待命</span>
+          </span>
+          <span id="token-usage" class="token-usage" title="最近回合 Token 与上下文填充率">Tokens: 0</span>
+          <button id="compact-btn" class="btn btn-ghost btn-sm" type="button" title="手动压缩当前会话上下文">
+            压缩
+          </button>
+          <label class="model-picker" title="切换当前会话模型或槽位">
+            <select id="model-select" aria-label="模型槽位选择">
+              <option value="">默认模型</option>
+            </select>
+          </label>
+          <button id="toggle-stage-btn" class="btn btn-ghost btn-sm" type="button" title="打开/收起右侧舞台">
+            舞台面板
+          </button>
+        </div>
+      </header>
+
+      <div id="chat-scroll" class="chat-scroll">
+        <div id="chat-messages" class="chat-messages">
+          <div id="empty-state" class="empty-state">
+            <h2>你好，工作台已就绪</h2>
+            <p>发送消息开始对话。运行中可随时在下方输入<strong>中途插话 (Steering)</strong> 或点击<strong>停止</strong>；遇到敏感写文件/Shell 操作时，下方会直接弹出审批卡片。</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="composer-wrap">
+        <form id="composer-form" class="composer-form">
+          <textarea
+            id="composer-input"
+            class="composer-input"
+            rows="2"
+            placeholder="输入消息（Enter 发送，Shift+Enter 换行）..."
+            autocomplete="off"
+          ></textarea>
+          <div class="composer-actions">
+            <span id="composer-hint" class="composer-hint">空闲 · 就绪</span>
+            <div class="composer-buttons">
+              <button id="stop-btn" class="btn btn-danger btn-sm hidden" type="button">停止</button>
+              <button id="send-btn" class="btn btn-primary btn-sm" type="submit">发送</button>
+            </div>
+          </div>
+        </form>
+      </footer>
+    </main>
+
+    <!-- 可拖拽分隔条（右栏打开时显示） -->
+    <div id="stage-resizer" class="stage-resizer hidden" role="separator" aria-orientation="vertical" aria-label="调整舞台宽度"></div>
+
+    <!-- 右栏：按需滑出的通用舞台（L10 挂载完整交互） -->
+    <section id="stage-pane" class="stage-pane hidden" aria-label="通用舞台">
+      <div class="stage-header">
+        <div class="stage-tabs" role="tablist">
+          <button class="stage-tab active" data-tab="tasks" role="tab" aria-selected="true" type="button">任务与进度</button>
+          <button class="stage-tab" data-tab="preview" role="tab" aria-selected="false" type="button">预览舞台</button>
+          <button class="stage-tab" data-tab="capabilities" role="tab" aria-selected="false" type="button">能力面板</button>
+        </div>
+        <button id="close-stage-btn" class="icon-btn" type="button" title="收起舞台" aria-label="收起舞台">✕</button>
+      </div>
+      <div class="stage-body">
+        <div id="stage-panel-tasks" class="stage-panel active" role="tabpanel">
+          <div class="stage-placeholder">正在加载任务与进度...</div>
+        </div>
+        <div id="stage-panel-preview" class="stage-panel" role="tabpanel">
+          <div class="stage-placeholder">正在加载工作区文件...</div>
+        </div>
+        <div id="stage-panel-capabilities" class="stage-panel" role="tabpanel">
+          <div class="stage-placeholder">正在加载能力面板...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
